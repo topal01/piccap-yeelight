@@ -1,5 +1,7 @@
 # piccap-yeelight
 
+[![tests](https://github.com/topal01/piccap-yeelight/actions/workflows/tests.yml/badge.svg)](https://github.com/topal01/piccap-yeelight/actions/workflows/tests.yml)
+
 Ambient light ("Ambilight") for **rooted LG webOS TVs** using **Yeelight** bulbs.
 [PicCap](https://github.com/TBSniller/piccap) captures the TV picture on the TV itself and
 streams small frames to this program, which turns them into colours and streams them to
@@ -33,7 +35,7 @@ Tested with an LG 2022 TV (webOS 22) and Yeelight W1 GU10 Color bulbs.
 ## Setup
 
 ```sh
-git clone https://github.com/<you>/piccap-yeelight
+git clone https://github.com/topal01/piccap-yeelight
 cd piccap-yeelight
 pip install .            # or: pip install ".[miio]" for miIO bulbs
 piccap-yeelight discover # list bulbs on the LAN
