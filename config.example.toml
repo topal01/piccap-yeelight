@@ -1,0 +1,43 @@
+# Copy to config.toml and edit.
+
+[server]
+host = "192.168.1.50"      # LAN IP of THIS computer; PicCap and the bulbs connect to it
+piccap_port = 19400        # PicCap "Address/Port" setting (Hyperion flatbuffer port)
+music_port = 55440         # bulbs open their music-mode connection here
+update_hz = 10             # colour updates per second
+smoothing = 0.35           # 0..1, higher = faster, more flicker
+fade_ms = 120              # per-update fade on the bulb
+
+[tv]
+# Optional. With a root shell the sync starts/stops PicCap itself, stops when the TV
+# is switched off and uses a fixed "cinema light" for DRM apps (they capture black).
+host = "192.168.1.20"
+access = "ssh"             # ssh | telnet | none
+ssh_user = "root"
+ssh_key = ""               # e.g. "~/.ssh/webos_tv"; empty = ssh default
+drm_apps = ["netflix"]     # substrings of foreground app ids
+
+[cinema]
+rgb = [255, 140, 50]
+brightness = 25
+
+# One [[bulb]] per light.
+# transport = "lan"  -> Yeelight LAN Control (turn it on per bulb in the Yeelight app)
+# transport = "miio" -> Xiaomi miIO with the device token (for bulbs that ignore LAN Control,
+#                       e.g. W1 GU10 Color); needs: pip install cryptography
+# zone  = all | left | center | right | [x0, x1] (part of the screen this bulb follows)
+# level = brightness multiplier, handy for bulbs further from the TV
+
+[[bulb]]
+name = "left"
+ip = "192.168.1.31"
+transport = "lan"
+zone = "left"
+
+[[bulb]]
+name = "right"
+ip = "192.168.1.32"
+transport = "miio"
+token = "00000000000000000000000000000000"
+zone = "right"
+level = 0.85

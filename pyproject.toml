@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "piccap-yeelight"
+version = "0.1.0"
+description = "Ambient light for rooted LG webOS TVs: PicCap screen capture drives Yeelight bulbs in music mode"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["webos", "lg", "ambilight", "yeelight", "piccap", "hyperion", "smart-home"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Home Automation",
+]
+
+[project.optional-dependencies]
+miio = ["cryptography>=3.4"]
+
+[project.scripts]
+piccap-yeelight = "piccap_yeelight.__main__:main"
+
+[tool.setuptools]
+packages = ["piccap_yeelight"]
